@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club de Atletismo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="atleta.js" defer></script>
+    <script src="lib.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <h1>Club de Atletismo</h1>
+    
+    <section class="panel-controles">
+        <div class="busqueda">
+            <input type="text" id="input-busqueda" placeholder="Buscar atleta por nombre o especialidad...">
+            <button onclick="filtrar_atletas(atletas)" id="btn-buscar">Filtrar atletas</button>
+        </div>
+
+        <div class="acciones">
+            <button onclick="mejor_marca(atletas)" id="btn-mayor">Mejor marca personal</button>
+            <button onclick="atletas_categoria(atletas)" id="btn-menor">Ver por categoría</button>
+            <button onclick="contar_inscritos(atletas)" id="btn-total">Total de atletas</button>
+            <button onclick="mostrar_estadisticas(atletas)" id="btn-estadisticas">Estadisticas</button>
+            <button onclick="mejorar_marca(atletas)" id="btn-mejorar-marca">Mejorar marca</button>
+            <button onclick="atletas_duplicados(atletas)" id="btn-atletas-duplicados">Detectar atletas duplicados</button>
+        </div>
+
+        <div class="acciones">
+            <button onclick="inscribir_atleta(atletas)" id="btn-anadir" class="btn-principal">+ Nueva inscripción</button>
+            <button onclick="dar_de_baja(atletas)" id="btn-eliminar" class="btn-peligro">Dar de baja</button>
+            <button onclick="mostrar_atletas(atletas)" id="btn-mostrar-todos" class="btn-secundario">Mostrar todos</button>
+        </div>
+
+        <div class="acciones">
+            <button onclick="vaciar_tabla(atletas)" id="btn-vaciar" class="btn-peligro">Vaciar tabla</button>
+        </div>
+
+        <span id="msg-estadisticas"></span>
+    </section>
+
+    <table id="tabla-atletas">
+        <thead>
+            <tr>
+                <th onclick="ordenar(atletas)">Nombre</th>
+                <th>Categoría</th>
+                <th>Edad</th>
+                <th>Especialidad</th>
+                <th>Dorsal</th>
+                <th>Marca personal (segundos)</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpo-tabla-atletas">
+            <!-- Los atletas se insertarán dinámicamente aquí -->
+        </tbody>
+    </table>
+        
+    <span id="msg-info"></span>
+</body>
+</html>
